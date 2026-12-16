@@ -1,0 +1,783 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOTANICA — The Living Store | Premium Plant Nursery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#183D2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6EBDD',
+        'on-primary-container': '#183D2B',
+        'secondary': '#436736',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE6D5',
+        'on-secondary-container': '#16380B',
+        'tertiary': '#8E4D2A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE6',
+        'on-tertiary-container': '#552102',
+        'botanical-green': '#557A46',
+        'terracotta': '#C77B54',
+        'ivory': '#F7F5EE',
+        'sage': '#E6EBDD',
+        'charcoal': '#252B25',
+        'surface': '#F7F5EE',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFECE4',
+        'surface-container': '#E6EBDD',
+        'surface-container-high': '#DCE2D2',
+        'on-surface': '#252B25',
+        'on-surface-variant': '#4A524A',
+        'outline': '#727971',
+        'outline-variant': '#D5DACD',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary py-2 px-4 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md tracking-wide">
+      Bring a little more nature into your everyday life.
+    </p>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header id="site-header" class="sticky top-0 z-40 bg-surface border-b border-outline-variant transition-colors duration-state-change">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
+      <a href="BotanicaHome.html" class="flex items-center gap-2 shrink-0">
+        <span class="material-symbols-outlined text-primary text-[26px]" aria-hidden="true">eco</span>
+        <span class="font-headline text-headline-md text-primary tracking-wide">BOTANICA</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden xl:flex items-center gap-6">
+        <a href="BotanicaHome.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">Home</a>
+        <a href="../botanica-catalogue/BotanicaCatalogue.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Shop Plants</a>
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=indoor" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Indoor Plants</a>
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=outdoor" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Outdoor Plants</a>
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=flowering" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Flowering Plants</a>
+        <a href="../botanica-pots-gifts/BotanicaPotsGifts.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Pots &amp; Planters</a>
+        <a href="#journal" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Plant Care</a>
+        <a href="#about-nursery" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="open-search-btn" type="button" aria-label="Search plants and planters" class="p-2 rounded-full text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+        </button>
+        <button type="button" aria-label="Wishlist" class="relative p-2 rounded-full text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">favorite</span>
+          <span id="wishlist-count" class="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+        <button id="open-cart-btn" type="button" aria-label="Shopping Bag" class="relative p-2 rounded-full text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+          <span id="cart-count" class="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+        <a href="../botanica-admin/BotanicaAdmin.html" aria-label="Account and Nursery Admin" class="p-2 rounded-full text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Search Suggestion Bar (toggled) -->
+    <div id="search-panel" hidden class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-4xl mx-auto px-6 py-5">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-[20px]">search</span>
+          <input id="header-search-input" type="search" placeholder="Search Monstera, Snake Plant, Ceramic Pots, or Low Light..." class="w-full pl-12 pr-12 py-3 bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <button id="close-search-btn" type="button" aria-label="Close search" class="absolute right-3 p-1.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-8 mt-5">
+          <div>
+            <p class="font-label text-label-md text-on-surface-variant uppercase tracking-wider mb-3">Popular Categories</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=indoor" class="px-3 py-1.5 bg-surface-container rounded text-label-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors">Indoor Plants</a>
+              <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=air-purifying" class="px-3 py-1.5 bg-surface-container rounded text-label-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors">Air-Purifying</a>
+              <a href="../botanica-pots-gifts/BotanicaPotsGifts.html" class="px-3 py-1.5 bg-surface-container rounded text-label-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors">Ceramic &amp; Terracotta</a>
+              <a href="../botanica-plant-finder/BotanicaPlantFinder.html" class="px-3 py-1.5 bg-surface-container rounded text-label-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors">Low Light Friendly</a>
+            </div>
+          </div>
+          <div>
+            <p class="font-label text-label-md text-on-surface-variant uppercase tracking-wider mb-3">Suggested Plants</p>
+            <div class="flex flex-col gap-2">
+              <a href="../botanica-product-detail/BotanicaProductDetail.html" class="flex items-center justify-between py-1.5 px-2 rounded hover:bg-surface transition-colors">
+                <span class="font-body text-body-md text-on-surface">Monstera Deliciosa</span>
+                <span class="font-title text-body-sm text-primary tabular-nums">₹1,299</span>
+              </a>
+              <a href="../botanica-product-detail/BotanicaProductDetail.html" class="flex items-center justify-between py-1.5 px-2 rounded hover:bg-surface transition-colors">
+                <span class="font-body text-body-md text-on-surface">Sansevieria Snake Plant</span>
+                <span class="font-title text-body-sm text-primary tabular-nums">₹699</span>
+              </a>
+              <a href="../botanica-product-detail/BotanicaProductDetail.html" class="flex items-center justify-between py-1.5 px-2 rounded hover:bg-surface transition-colors">
+                <span class="font-body text-body-md text-on-surface">Ficus Microcarpa Bonsai</span>
+                <span class="font-title text-body-sm text-primary tabular-nums">₹2,499</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Full-Width Hero Section -->
+    <section class="relative w-full overflow-hidden bg-primary">
+      <div class="relative min-h-[640px] max-w-7xl mx-auto px-6 py-20 flex items-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyyOVYv3ztzycfdpkxCJktUcyM1wiUrwg0573jIrRzRbyol0lWrQoATbh9G4RXKfXzF10wZe3i4r7fDquoULnCRe7O8tS2FYXI1hAWWS468vLB6740bCFp72WGOGCY84RujagGxdndCX4INhAlYIPympGrRxH6Eo-iNU6iKgJYYnXS76LmXNqgLvbnDVn0OyEf_Bba3yi6yKGUgXi42f66-_5S9OZiSLwr8vFv66uxlHgXZRd80eSs1TPO" alt="Sunlit contemporary living space filled with lush indoor plants" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/75 to-charcoal/30"></div>
+
+        <div class="relative z-10 max-w-xl flex flex-col gap-6 text-on-primary">
+          <p data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-sage">
+            BOTANICA · The Living Store
+          </p>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-primary text-balance">
+            Make Room for a Little More Green.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-ivory/90 text-pretty max-w-lg">
+            Discover beautiful plants, thoughtful planters and everything you need to create your own little connection with nature.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="../botanica-catalogue/BotanicaCatalogue.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-7 py-3.5 bg-surface text-primary rounded font-label text-label-lg hover:bg-sage transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Explore Plants</span>
+            </a>
+            <a href="../botanica-plant-finder/BotanicaPlantFinder.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-7 py-3.5 border border-on-primary text-on-primary rounded font-label text-label-lg hover:bg-on-primary/10 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Find Your Plant</span>
+            </a>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-sage/90 pt-2">
+            Thoughtfully selected. Beautifully grown. Ready for your space.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photographic Category Discovery -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-label text-label-md uppercase tracking-widest text-secondary mb-2">Curated Collections</p>
+          <h2 class="font-headline text-headline-lg text-on-surface">Explore by Botanical Category</h2>
+        </div>
+        <a href="../botanica-catalogue/BotanicaCatalogue.html" class="font-label text-label-lg text-primary hover:text-secondary inline-flex items-center gap-1.5">
+          <span>Browse Full Catalogue</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=indoor" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfsimUjgdnSfLkVrxwrAFuBfv37YM-JobrpDteYCOQFbQbvrA4f6A6XGogaOCPGCcYa5WUFHw5c3hqw1Lm7ueE8q6skJwCn4qHLLTPnMFd7XvkYuiYXQamTF4NImRJ3-d2NSdkShM-avudkJwoEg2CrX4QmvaYxTXW5EBq400Dx7v6_Z7bjEZmFeKKPVLoPnyaWF5zABbuZpm3o3Ce88SIi9BXKl5RkVic4ThXKxGW4vVMcfI" alt="Indoor Plants" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Indoor Plants</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Lush foliage for calm rooms</p>
+          </div>
+        </a>
+
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=outdoor" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeUUXH2EtSvfoN43q0aUs4MG6T-EjOBIiwv8oZqy7S7HXRj9MRKAyXdq5oNAfz3WlMsy6bGXhfrA4QHqsXaUTc0YbQpuUoAVuWbbG2p-JNe8yGn8Sz95jydi0UYmq6m3xJSHz6l0PDVrQQyZtnHsQ6I3yZiMA6udHrsmswrKtkgSK3cnSWnarRYeO7p5VGOv8whCRRydC7j7nuBPFDZGbJA_EIOxyim3owxES-OK7Doxe-wSx5" alt="Outdoor Plants" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Outdoor Plants</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Sun-loving terrace greens</p>
+          </div>
+        </a>
+
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=flowering" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0ehYKiS75hZ64x3Ogq_axJf74UShEBLo6BO47QkCRdHtHgi2Vj0T1rmkjC6d3900WBwVwYV_JQtRRtMRgpfCyEs0K6nW9nntKC68Roo0HR5hg0TDXlIhzM6cqximATc_GYJ5CwA5IIeQ-gpqp2ZR7sW6gVf6l-0_O4mBfU7H76FwohxYaayzeVwjjKK4BThNcowroQdZvgcVqWCfhEFNyaLsMB7NVFcsz9xAbbz1ktCnLZYOu37U" alt="Flowering Plants" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Flowering Plants</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Seasonal blooms &amp; colour</p>
+          </div>
+        </a>
+
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=air-purifying" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrATn_V9u3mtrRN5i0fp_ROYioMXMD7iH_yJ9KehCjLPHjNnqsmqs3-4VcoMIbdilcLooEVItmysY-IfNyyv77z37WNLcJhY4d9gJZ2TnwZ8ZVVdSGr4DXpPbeNwmdP0r5t30rcT_fyM9yl-GayX_APMfzZ0EJt_z0OMgmH2J5qz1FSj-o60xw599m_R1_borgx-nCBt5b_uRDJxpV-ITJOoLQtaFKRp_Ae4QFY35yYe0pNlP2zzSHPtu_tv_g" alt="Air-Purifying Plants" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Air-Purifying Plants</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Clean, restful bedrooms</p>
+          </div>
+        </a>
+
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=fruit" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYfJTedxfs2tk7WbbDpVpAHmybrNCdNsyz7dFWh9Oqt2PVtUAX1vHpGhHYdMVV6coAGHcGtllSLqj_squBU2pgWuYs6vti_e2vEPXffuQl9yLbahyC-p7AJeVfLnQlrVMKRvv0nLBAG5P_JFY7CV5R0BXg6PEreGendeO_E2AAhsI9EwlaA2C1WawlyAc1OOk7zThpGj2Oe7qnl_Ftto4dVnu5x-HK3jS8NxHWowjd3MLj" alt="Fruit Plants" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Fruit Plants</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Dwarf citrus &amp; balcony edibles</p>
+          </div>
+        </a>
+
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=succulents" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg6ytwI3OqBfzuG0URxuYt9YJwTtIDh0INf7RKnPWw4GyrBokNIWgNSXOEaO3-mz7vCvF5VSmapQ2DK0X0YN_7OeDdjrrwSMVro52NmyqcTojoRpit0wt283KwCOqRZ-IlzAwhB16XGkFAdo3375NUxiES2zTZYTAUNIFCidlDFiBhcO7A7XJBnReJdSS6mg9GTdExrfwbfUGve6XURlSDacEgB5iiaz-y_-rEGUR79MEGZ6MdzuVH" alt="Succulents and Cacti" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Succulents &amp; Cacti</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Sculptural low-water forms</p>
+          </div>
+        </a>
+
+        <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=rare" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCB4u1l4L9qDGm9nCBLo78kMrwQhml3ep6Jqv059B-5bzUlaXsI73aycMCzNsxBLXk_MqaIIbc61zRZIn_zqlzak4mJJYbi4O528JO3fd41NJCpmuR7_uPtRACkRqGscZMm1NzJ6FxkZQyTxKgMxjnkhn8whtS-Fwfjhrai7Xa0vEtTInV9tlPTl_IzIdTsKjGVih19YrVd0cqrrhdzMlD_aIaPpbDgAXayGSyTOw_h0rmi" alt="Rare and Exotic Plants" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Rare &amp; Exotic Plants</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Variegated collector specimens</p>
+          </div>
+        </a>
+
+        <a href="../botanica-pots-gifts/BotanicaPotsGifts.html" class="group relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_X9M_qWqoBzTlpaB-96LIotqgEu1UguT0z2ZXDEFtXskqIxfg9dJJhQTfHaorYPShTjj-3Utvk9WNbw11jGXGoUYJfCzrrfeTrPu8LxY7TcPP_WJZMFHSLk9M43Lp3WE_H6jNN71IfG9Av-3IutK5-ObgVObSsoBSj2unQxleLVsv20IsnS663FkzHFHy_2oqyhxJhxWAlqN2VI1hyCHrW91p97iX5QTx5MOumFGqIh4hSHrurA" alt="Pots and Planters" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <h3 class="font-headline text-headline-sm text-on-primary">Pots &amp; Planters</h3>
+            <p class="font-body text-body-sm text-ivory/85 mt-0.5">Handcrafted ceramic &amp; terracotta</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Product Showcase: Plants Everyone Is Falling For -->
+    <section class="bg-surface-container-low py-16 border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-label text-label-md uppercase tracking-widest text-secondary mb-2">Nursery Favourites</p>
+            <h2 class="font-headline text-headline-lg text-on-surface">Plants Everyone Is Falling For.</h2>
+          </div>
+          <a href="../botanica-catalogue/BotanicaCatalogue.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-5 py-2.5 bg-surface-container-lowest text-primary border border-primary rounded font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>View All Plants</span>
+          </a>
+        </div>
+
+        <div id="showcase-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <!-- Cards populated cleanly in HTML for instant rendering + interactive quick view / cart -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Plant Finder Teaser -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <div class="bg-primary text-on-primary rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 p-10 lg:p-14 flex flex-col gap-5">
+          <p class="font-label text-label-md uppercase tracking-widest text-sage">Personalised Botanical Assistant</p>
+          <h2 class="font-headline text-display-md text-on-primary text-balance">Let&#39;s Find the Perfect Plant for You.</h2>
+          <p class="font-body text-body-lg text-ivory/90 max-w-xl text-pretty">
+            Answer five quick questions about your room, natural sunlight, and weekly routine. We will match you with plants from our nursery that thrive in your exact space.
+          </p>
+          <div class="pt-2">
+            <a href="../botanica-plant-finder/BotanicaPlantFinder.html" class="inline-flex items-center gap-2 px-7 py-3.5 bg-surface text-primary rounded font-label text-label-lg hover:bg-sage transition-colors">
+              <span>Start Plant Finder</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 h-72 lg:h-full min-h-[320px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrATn_V9u3mtrRN5i0fp_ROYioMXMD7iH_yJ9KehCjLPHjNnqsmqs3-4VcoMIbdilcLooEVItmysY-IfNyyv77z37WNLcJhY4d9gJZ2TnwZ8ZVVdSGr4DXpPbeNwmdP0r5t30rcT_fyM9yl-GayX_APMfzZ0EJt_z0OMgmH2J5qz1FSj-o60xw599m_R1_borgx-nCBt5b_uRDJxpV-ITJOoLQtaFKRp_Ae4QFY35yYe0pNlP2zzSHPtu_tv_g" alt="Curated indoor plants matched to room light" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Editorial Lifestyle Collections -->
+    <section class="max-w-7xl mx-auto px-6 py-16 flex flex-col gap-16">
+      <!-- Collection 1 & 2 Asymmetric Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 aspect-[16/10] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyyOVYv3ztzycfdpkxCJktUcyM1wiUrwg0573jIrRzRbyol0lWrQoATbh9G4RXKfXzF10wZe3i4r7fDquoULnCRe7O8tS2FYXI1hAWWS468vLB6740bCFp72WGOGCY84RujagGxdndCX4INhAlYIPympGrRxH6Eo-iNU6iKgJYYnXS76LmXNqgLvbnDVn0OyEf_Bba3yi6yKGUgXi42f66-_5S9OZiSLwr8vFv66uxlHgXZRd80eSs1TPO" alt="Bring Life to Your Living Room" class="w-full h-full object-cover">
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-4 lg:pl-6">
+          <p class="font-label text-label-md uppercase tracking-widest text-secondary">Editorial Collection 01</p>
+          <h2 class="font-headline text-headline-lg text-on-surface">Bring Life to Your Living Room.</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Architectural Monsteras, tall Ficus trees, and soft trailing pothos anchor open seating areas and soften crisp architectural lines.
+          </p>
+          <div class="pt-2">
+            <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=indoor" class="inline-flex items-center gap-2 font-label text-label-lg text-primary border-b border-primary pb-1 hover:text-secondary">
+              <span>Shop Living Room Plants</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collection 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-4 lg:pr-6 order-2 lg:order-1">
+          <p class="font-label text-label-md uppercase tracking-widest text-secondary">Editorial Collection 02</p>
+          <h2 class="font-headline text-headline-lg text-on-surface">Your Balcony. Your Little Garden.</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Transform an urban apartment balcony into a morning-tea sanctuary with sun-hardy palms, terracotta planters, and fragrant citrus.
+          </p>
+          <div class="pt-2">
+            <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=outdoor" class="inline-flex items-center gap-2 font-label text-label-lg text-primary border-b border-primary pb-1 hover:text-secondary">
+              <span>Explore Balcony Greens</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-7 aspect-[16/10] rounded-md overflow-hidden bg-surface-container order-1 lg:order-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2vjp4q__Tj3_ooyIxu-u3o7KVS-2WplOpH2JYilv-K47psHEE2UrEt_sdy3eUEfNDdM832rsjDo4z2G8db3WFPBxV2tdzL_P2G9FDfx2dqnHa3kVBNoIStNJDFgawtPFGix3UuK6GiVOaYl2OKTPNLRyOsdkJK4_24Y6KnEdVaENH-dGwD_8z2UB4SHgoKk_F1N41fUMrCZnfGzkf81MNPUWUd61xx_hY1egZhQjKVvAVNksF48qhSlD4YA" alt="Your Balcony Your Little Garden" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <!-- Collection 3 & 4 Two-Column Editorial Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZiaUZ4WOez5_h8_DfqqamfJO8XkYm005xlOrAygOZbnERNsfaZSyf83TFtbPFeiOyYMaGaG9v-K58vnum9D-1k28mybufGDnLkwt7uMa2d6yx_DxLCIZLKqLq9rBHsvQ6wZPoPEmZ37iS6Hg1eph2PQI8P5qqn-ro912a9GipB2qHEPIlMmdL3vmzTi7Grw9weUP7gIz2rpRZLwnC09m81fP3HbOVLgR1a_b69cWXD_O5QuioImn5IKPPRmw" alt="Greener Workspaces" class="w-full h-full object-cover">
+          </div>
+          <div class="p-8 flex flex-col gap-3 flex-1 justify-between">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">Greener Workspaces.</h3>
+              <p class="font-body text-body-md text-on-surface-variant mt-2">Calm desk companions like ZZ Plant and Jade that thrive under gentle indoor light.</p>
+            </div>
+            <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=air-purifying" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary pt-2">
+              <span>Shop Desk Plants</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_X9M_qWqoBzTlpaB-96LIotqgEu1UguT0z2ZXDEFtXskqIxfg9dJJhQTfHaorYPShTjj-3Utvk9WNbw11jGXGoUYJfCzrrfeTrPu8LxY7TcPP_WJZMFHSLk9M43Lp3WE_H6jNN71IfG9Av-3IutK5-ObgVObSsoBSj2unQxleLVsv20IsnS663FkzHFHy_2oqyhxJhxWAlqN2VI1hyCHrW91p97iX5QTx5MOumFGqIh4hSHrurA" alt="Beautiful Corners Beautiful Plants" class="w-full h-full object-cover">
+          </div>
+          <div class="p-8 flex flex-col gap-3 flex-1 justify-between">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">Beautiful Corners, Beautiful Plants.</h3>
+              <p class="font-body text-body-md text-on-surface-variant mt-2">Pair sculptural stoneware pots and teak plant stands with statement floor specimens.</p>
+            </div>
+            <a href="../botanica-pots-gifts/BotanicaPotsGifts.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary pt-2">
+              <span>Shop Pots &amp; Stands</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gifts & Pots Highlight -->
+    <section class="bg-surface-container py-16 border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 aspect-[4/3] rounded-md overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtduuQesyUemeMXAQDPzbNr_ZKkZMmeXmxETCgbsKDregEM3IolENPcIor8dzKWiq12gYGSJYmmHfFYidpmqt4k91pTfX-ZghtLyyYUuiDC0Dc9EvdlUS2b_EtssV4PihJJrSm_pqRhRVHQmekv89yKgVP1C_lMI5RTQU_x5M3PulmaCM5Yj-gowjNxHlmuKKy58UdULccGvC4vhu7Y-jETGe65s7Y76jcvY5QZ_dZfti3Bs8B3k1MaFs" alt="BOTANICA Gift Collection" class="w-full h-full object-cover">
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <p class="font-label text-label-md uppercase tracking-widest text-tertiary">Thoughtful Botanical Gifting</p>
+          <h2 class="font-headline text-headline-lg text-on-surface">Living Gifts That Grow With Them.</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            From housewarming Olive and Peace Lilies to bespoke corporate plant hampers, every gift arrives wrapped in natural kraft linen with a printed botanical care note.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="../botanica-pots-gifts/BotanicaPotsGifts.html#gifts" class="px-6 py-3 bg-primary text-on-primary rounded font-label text-label-lg hover:bg-secondary transition-colors">Explore Gift Collection</a>
+            <a href="../botanica-pots-gifts/BotanicaPotsGifts.html" class="px-6 py-3 bg-surface-container-lowest border border-outline-variant text-on-surface rounded font-label text-label-lg hover:border-primary transition-colors">Shop Pots &amp; Soil</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Nursery: Growing More Than Plants. Growing Connections. -->
+    <section id="about-nursery" class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <p class="font-label text-label-md uppercase tracking-widest text-secondary">Our Nursery Story · Sample Preview</p>
+          <h2 class="font-headline text-headline-lg text-on-surface">Growing More Than Plants. Growing Connections.</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Rooted in Indiranagar, Bengaluru, BOTANICA nurtures every plant in climate-acclimatised shade houses using organic cocopeat, vermicompost, and slow-release nutrition before it ever reaches your home.
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant italic">
+            Note: Nursery story, team names, and customer notes below are sample placeholders ready to be replaced with your nursery&#39;s real details.
+          </p>
+        </div>
+        <div class="lg:col-span-6 aspect-[16/10] rounded-md overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEqQ-caWJ55MxMeiWfyjLwKx64COmI3HbB3xtu7MFg1rCLuB5l3ZmhQcKygFRFa1qRjdbeJr8PqI05kDjkZaFPQdyhCm-Y8KlrDrzZRXSYlqmOwHug-Qdk1OpV_1SLVEN4_4qyMcUqMPV696y4IQw_3HKFW2kGwiMgCqJG976k99EoJddPfLGJCxlp8BIxYXngvbGnGP5RUpvRsTTbIyB7RePBqvQokKAZhodAlmHGtqmSpMmh2EdN96kWqKQ" alt="BOTANICA Greenhouse Nursery" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Sample Customer Note</span>
+          <p class="font-body text-body-md text-on-surface">&#34;Our Monstera arrived in Bengaluru with soil still moist and zero leaf bruising. The care card made placement effortless.&#34;</p>
+          <p class="font-label text-label-md text-on-surface-variant pt-1">— Meera K., Koramangala (Sample)</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Acclimatised Stock</span>
+          <p class="font-body text-body-md text-on-surface">Every indoor plant is shade-acclimatised for 14 days in our nursery so it transitions smoothly to Indian apartment light.</p>
+          <p class="font-label text-label-md text-on-surface-variant pt-1">Nursery Quality Standard</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Sample Customer Note</span>
+          <p class="font-body text-body-md text-on-surface">&#34;Ordered 12 ceramic-potted Snake Plants for our studio. WhatsApp consultation helped us pick the exact pot finish.&#34;</p>
+          <p class="font-label text-label-md text-on-surface-variant pt-1">— Rohan V., Indiranagar (Sample)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Magazine-Style Blog -->
+    <section id="journal" class="bg-surface-container-low py-16 border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-label text-label-md uppercase tracking-widest text-secondary mb-2">The Botanical Journal</p>
+            <h2 class="font-headline text-headline-lg text-on-surface">Guides for Thriving Spaces</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-surface-container-lowest border border-outline-variant rounded-full font-label text-label-md text-on-surface">Indoor Plant Care</span>
+            <span class="px-3 py-1 bg-surface-container-lowest border border-outline-variant rounded-full font-label text-label-md text-on-surface">Balcony Gardening</span>
+            <span class="px-3 py-1 bg-surface-container-lowest border border-outline-variant rounded-full font-label text-label-md text-on-surface">Watering Guides</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA11Hhm1mconVcmqAzPQpYnbvOE5NQMcpRi2wmJvVGqXEabYs9ATL1lE-rzM5nDIIcQw1lcBqVDdC6NDwbKklxpEUri00fCE6iz177S3C-4Arm2erIiqLMGwr1zf4c7Oe0fawpZyHZfBNYyAdvnrVHizWDaXVfOOL0fubnvJYpHtQaws7JAuOCU8K0KsZWCnlUTMmDa5Y_8u0hDtNzD5RaRw52Tz2De6cOKCA7M0gWZcyi3A7n3GYXj" alt="Watering Guides" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+              <div>
+                <p class="font-label text-label-md text-secondary">Watering Guides · Dec 12, 2026</p>
+                <h3 class="font-headline text-headline-sm text-on-surface mt-1">How to Read Soil Moisture Before You Water</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-2">Simple finger-depth and pot-weight cues that prevent root rot during humid monsoon months.</p>
+              </div>
+              <a href="../botanica-plant-finder/BotanicaPlantFinder.html" class="font-label text-label-lg text-primary pt-3 inline-flex items-center gap-1">Read Guide <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2vjp4q__Tj3_ooyIxu-u3o7KVS-2WplOpH2JYilv-K47psHEE2UrEt_sdy3eUEfNDdM832rsjDo4z2G8db3WFPBxV2tdzL_P2G9FDfx2dqnHa3kVBNoIStNJDFgawtPFGix3UuK6GiVOaYl2OKTPNLRyOsdkJK4_24Y6KnEdVaENH-dGwD_8z2UB4SHgoKk_F1N41fUMrCZnfGzkf81MNPUWUd61xx_hY1egZhQjKVvAVNksF48qhSlD4YA" alt="Balcony Gardening" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+              <div>
+                <p class="font-label text-label-md text-secondary">Balcony Gardening · Dec 05, 2026</p>
+                <h3 class="font-headline text-headline-sm text-on-surface mt-1">Designing a West-Facing Indian Balcony</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-2">Heat-tolerant bougainvillea, dwarf citrus, and breathable terracotta pots for afternoon sun.</p>
+              </div>
+              <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=outdoor" class="font-label text-label-lg text-primary pt-3 inline-flex items-center gap-1">Read Guide <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_X9M_qWqoBzTlpaB-96LIotqgEu1UguT0z2ZXDEFtXskqIxfg9dJJhQTfHaorYPShTjj-3Utvk9WNbw11jGXGoUYJfCzrrfeTrPu8LxY7TcPP_WJZMFHSLk9M43Lp3WE_H6jNN71IfG9Av-3IutK5-ObgVObSsoBSj2unQxleLVsv20IsnS663FkzHFHy_2oqyhxJhxWAlqN2VI1hyCHrW91p97iX5QTx5MOumFGqIh4hSHrurA" alt="Soil and Fertilisers" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+              <div>
+                <p class="font-label text-label-md text-secondary">Soil and Fertilisers · Nov 28, 2026</p>
+                <h3 class="font-headline text-headline-sm text-on-surface mt-1">Why Aroid Mixes Beat Heavy Garden Soil</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-2">Blending cocopeat, pine bark, perlite, and vermicompost for airy, resilient indoor roots.</p>
+              </div>
+              <a href="../botanica-pots-gifts/BotanicaPotsGifts.html" class="font-label text-label-lg text-primary pt-3 inline-flex items-center gap-1">Read Guide <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sophisticated Footer -->
+  <footer class="bg-primary text-on-primary pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-on-primary/15">
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-sage text-[24px]">eco</span>
+            <span class="font-headline text-headline-md tracking-wide">BOTANICA</span>
+          </div>
+          <p class="font-body text-body-md text-ivory/80 max-w-sm">
+            BOTANICA — The Living Store. Thoughtfully grown indoor &amp; outdoor plants, handcrafted planters, and personalised botanical guidance across India.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <h4 class="font-label text-label-md uppercase tracking-wider text-sage">Shop</h4>
+          <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=indoor" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Indoor Plants</a>
+          <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=outdoor" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Outdoor Plants</a>
+          <a href="../botanica-catalogue/BotanicaCatalogue.html?cat=flowering" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Flowering Plants</a>
+          <a href="../botanica-pots-gifts/BotanicaPotsGifts.html" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Pots &amp; Planters</a>
+          <a href="../botanica-pots-gifts/BotanicaPotsGifts.html#gifts" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Gift Collection</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h4 class="font-label text-label-md uppercase tracking-wider text-sage">Customer Support</h4>
+          <a href="../botanica-plant-finder/BotanicaPlantFinder.html" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Interactive Plant Finder</a>
+          <a href="../botanica-checkout/BotanicaCheckout.html" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Delivery &amp; Returns</a>
+          <a href="#" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Privacy Policy</a>
+          <a href="#" class="font-body text-body-sm text-ivory/80 hover:text-on-primary">Terms &amp; Conditions</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h4 class="font-label text-label-md uppercase tracking-wider text-sage">Visit &amp; Connect</h4>
+          <p class="font-body text-body-sm text-ivory/80">100 Feet Road, Indiranagar, Bengaluru 560038</p>
+          <a href="https://maps.google.com" target="_blank" rel="noopener" class="font-body text-body-sm text-sage underline">View on Google Maps</a>
+          <p class="font-body text-body-sm text-ivory/80">WhatsApp: +91 98450 12345</p>
+          <p class="font-body text-body-sm text-ivory/80">Instagram: @botanicalivingstore</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-ivory/70 font-body text-body-sm">
+        <p>© 2026 BOTANICA — The Living Store. Sample storefront identity.</p>
+        <a href="../botanica-admin/BotanicaAdmin.html" class="text-sage hover:text-on-primary">Nursery Owner Admin →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <dialog id="quick-view-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="bg-surface-container-lowest text-on-surface border border-outline-variant rounded-lg p-0 max-w-2xl w-full shadow-2xl backdrop:bg-charcoal/50">
+    <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-2"></div>
+  </dialog>
+
+  <!-- Shopping Bag Drawer -->
+  <dialog id="cart-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="ml-auto mr-0 my-0 h-full max-h-none w-full max-w-md bg-surface-container-lowest text-on-surface border-l border-outline-variant p-6 shadow-2xl backdrop:bg-charcoal/50">
+    <div class="flex flex-col h-full justify-between">
+      <div>
+        <header class="flex items-center justify-between pb-4 border-b border-outline-variant">
+          <h2 class="font-headline text-headline-sm text-on-surface">Your Shopping Bag</h2>
+          <button id="close-cart-btn" type="button" aria-label="Close bag" class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </header>
+        <div id="cart-items-list" class="py-4 flex flex-col gap-4 divide-y divide-outline-variant"></div>
+      </div>
+      <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+          <span id="cart-subtotal" class="font-title text-title-lg text-primary tabular-nums">₹1,998</span>
+        </div>
+        <a href="../botanica-checkout/BotanicaCheckout.html" class="w-full py-3 bg-primary text-on-primary text-center rounded font-label text-label-lg hover:bg-secondary transition-colors">Proceed to Checkout</a>
+        <a href="../botanica-checkout/BotanicaCheckout.html#whatsapp" class="w-full py-3 border border-primary text-primary text-center rounded font-label text-label-lg hover:bg-primary-container transition-colors">Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="c480605bca880719===../../images/prod_monstera.jpg|||91bf6b167b7f2f4d===../../images/hero_living_room.jpg|||dc31e2629a5fe450===../../images/prod_snake.jpg|||a50044fdbb0f00fe===../../images/cat_air_purifying.jpg|||98a96359cd0c202b===../../images/prod_peace_lily.jpg|||9cfb69431823f0f6===../../images/cat_flowering.jpg|||b1691192dc64628d===../../images/prod_zz.jpg|||4cb492ca85119d91===../../images/editorial_workspace.jpg|||7fc47ea98c17e650===../../images/prod_areca.jpg|||86cf7d1269266c3b===../../images/cat_outdoor.jpg|||ac97ab8c29d16442===../../images/prod_money_plant.jpg|||36af1165964ab1a1===../../images/cat_indoor.jpg|||f78bbe6253c289a7===../../images/prod_ficus_bonsai.jpg|||a18af5b23ebdf2bf===../../images/cat_rare.jpg|||d10941c419391432===../../images/prod_jade.jpg|||20a8d3fc32f8ac8f===../../images/cat_succulents.jpg|||c480605bca880719===../../images/prod_monstera.jpg|||dc31e2629a5fe450===../../images/prod_snake.jpg">
+    const PRODUCTS = [
+      { id: 'monstera', name: 'Monstera Deliciosa', botanical: 'Monstera deliciosa', price: 1299, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQb8J8KlomsebdmWMXbg651vTf2p5ZG_qA9YVBV6-djoW2ZZ6zNU5IwCbQEj2H3D2b1o84rj1SYXay-2mDelvpaNDq-ebFcaGeuONvR9C0IbbXgnvBD2xMlqndmbbkADZ2-2eO_kev3jFauzN6_z27JpIcnlni6WfDZXB7CAPAg70zpFr9c2YhG7xiUNsEr7y_2AnlXYsmeebvZ5UVC6T4Pg5Nqu5R3yowoWhaZBkSWJWqhpxynqo', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrAyyOVYv3ztzycfdpkxCJktUcyM1wiUrwg0573jIrRzRbyol0lWrQoATbh9G4RXKfXzF10wZe3i4r7fDquoULnCRe7O8tS2FYXI1hAWWS468vLB6740bCFp72WGOGCY84RujagGxdndCX4INhAlYIPympGrRxH6Eo-iNU6iKgJYYnXS76LmXNqgLvbnDVn0OyEf_Bba3yi6yKGUgXi42f66-_5S9OZiSLwr8vFv66uxlHgXZRd80eSs1TPO', badge: 'Bestseller', sizes: ['Medium (45cm)', 'Large (75cm)'], pots: ['Ivory Ceramic', 'Terracotta'], stock: 'In Stock' },
+      { id: 'snake', name: 'Snake Plant', botanical: 'Dracaena trifasciata', price: 699, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAizNghrRaV_pGGCXRUxUt6DuceeDccQDuCjyOdrqH34o2GoGnXDnuAmRKAVp3nYf6KAMM3nFSSKb0kCIaHK2TqVxeU0UHGnQLfbywoZm-8mSUMJmBUIPrG-3Bi-AtBJxhn8u4uLCHhBsZCs2who6ggg3zLP4x9uX9PbtKfqSUXpQYn2XftPX9t3XqSNSnf2DHGWz4xDnG92v3ubFFskJq8YpZX8Vgd15ubXKRHz_qtzK71Jhc', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrATn_V9u3mtrRN5i0fp_ROYioMXMD7iH_yJ9KehCjLPHjNnqsmqs3-4VcoMIbdilcLooEVItmysY-IfNyyv77z37WNLcJhY4d9gJZ2TnwZ8ZVVdSGr4DXpPbeNwmdP0r5t30rcT_fyM9yl-GayX_APMfzZ0EJt_z0OMgmH2J5qz1FSj-o60xw599m_R1_borgx-nCBt5b_uRDJxpV-ITJOoLQtaFKRp_Ae4QFY35yYe0pNlP2zzSHPtu_tv_g', badge: 'Easy Care', sizes: ['Small (25cm)', 'Medium (40cm)'], pots: ['Terracotta', 'Matte White'], stock: 'In Stock' },
+      { id: 'peace-lily', name: 'Peace Lily', botanical: 'Spathiphyllum wallisii', price: 849, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB93jcbWSX8ChYA3_nrH3msY7uCJ6RNTCY4gSa02Y6IZrqtd5836GO-i30HPpKjpTxKxKA58P0XrYQU9qd8ddi9tpaYXimYkLEIedOFJHd8nbP2QKvb-NEMs-x4BAII8_Qv8ytzBYFqw5BldzCXIyg2V6m0_MVtuQK6JBkQ9WnTSFJYWhnUenk9SqB3U5hvcoxpuufAA68lFoxOVaOQog5lsDyqyv49nnY9CFrNpEV1kwFiCnX94tzAgxU', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrD0ehYKiS75hZ64x3Ogq_axJf74UShEBLo6BO47QkCRdHtHgi2Vj0T1rmkjC6d3900WBwVwYV_JQtRRtMRgpfCyEs0K6nW9nntKC68Roo0HR5hg0TDXlIhzM6cqximATc_GYJ5CwA5IIeQ-gpqp2ZR7sW6gVf6l-0_O4mBfU7H76FwohxYaayzeVwjjKK4BThNcowroQdZvgcVqWCfhEFNyaLsMB7NVFcsz9xAbbz1ktCnLZYOu37U', badge: 'Air Purifying', sizes: ['Medium (35cm)'], pots: ['Sage Ceramic', 'Nursery Pot'], stock: 'In Stock' },
+      { id: 'zz', name: 'ZZ Plant', botanical: 'Zamioculcas zamiifolia', price: 949, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDtCeS0w8hT6CpW3PEfUtE7S3F1qydONQnKkUEhfXW6v5PAeNpo9PJjX8mygJTGFULUMMCP-0yClzDFPLP3bLIfewjmx-SVZyR24gAv8jAECNapVE0_6gk_mPBRrmRXEAj-p0_vZ-molhG0YA4QCzaKf7PCRJjzBjB7w1mJ2TanDexVLYC9Vvp1zfB_DktIfaUOYLc5OZqcm2VVNiDqTttSd7nS9RKGIOR9PqrBxss0aYQ', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrCZiaUZ4WOez5_h8_DfqqamfJO8XkYm005xlOrAygOZbnERNsfaZSyf83TFtbPFeiOyYMaGaG9v-K58vnum9D-1k28mybufGDnLkwt7uMa2d6yx_DxLCIZLKqLq9rBHsvQ6wZPoPEmZ37iS6Hg1eph2PQI8P5qqn-ro912a9GipB2qHEPIlMmdL3vmzTi7Grw9weUP7gIz2rpRZLwnC09m81fP3HbOVLgR1a_b69cWXD_O5QuioImn5IKPPRmw', badge: 'Low Light', sizes: ['Small (25cm)', 'Medium (40cm)'], pots: ['Charcoal Stoneware', 'Ivory Ceramic'], stock: 'In Stock' },
+      { id: 'areca', name: 'Areca Palm', botanical: 'Dypsis lutescens', price: 1599, img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3ejFtyM7ThGGz5kh0Q0AgNXB6R_RLmvU_V-S8HJupCnQ1ioH6zl-gLY9gAbbeU3s8J4zESpw9VhyV3zNeIFGnxBGLYF36kY2IjMoHFTDY6yN9MOKBVOBsqbK0BYwV02vmKSg4JegPDu16htlphgzXVf_4982E8FoaZAO-YXWx8gfL45dcWmzyROputWzXfklOEK6MXojODzkmALZ_dBUaw_Cs_bnDXfvKpLYsswO2VYch3sQ', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrCeUUXH2EtSvfoN43q0aUs4MG6T-EjOBIiwv8oZqy7S7HXRj9MRKAyXdq5oNAfz3WlMsy6bGXhfrA4QHqsXaUTc0YbQpuUoAVuWbbG2p-JNe8yGn8Sz95jydi0UYmq6m3xJSHz6l0PDVrQQyZtnHsQ6I3yZiMA6udHrsmswrKtkgSK3cnSWnarRYeO7p5VGOv8whCRRydC7j7nuBPFDZGbJA_EIOxyim3owxES-OK7Doxe-wSx5', badge: '', sizes: ['Tall (90cm)', 'XL (120cm)'], pots: ['Seagrass Basket', 'Nursery Pot'], stock: 'In Stock' },
+      { id: 'money', name: 'Money Plant', botanical: 'Epipremnum aureum', price: 499, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6nPSH7NhkwM9vsesFspOvPCuvJ8cB_2Mb3T1ZBHVFxgLPnQMMakOlbQNrx9cnAQDLO1_9gP9QbMlGMRPTGgOI0ZYhZnPax9TV_LB9UuYRC0owDrwZmtfBVnwUk1ZVkoMUHwhJrRGUiHWUgcL1l6BcTiCobzxf-lsFMaiGPcxK4hBN6jBy4T5VYSqBjOggBxHArFsZHRAKCT-cdLu7CRU6VtyptAq7aB4kYIx1_nEnRhUekIj4Km6Ims6p', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrBfsimUjgdnSfLkVrxwrAFuBfv37YM-JobrpDteYCOQFbQbvrA4f6A6XGogaOCPGCcYa5WUFHw5c3hqw1Lm7ueE8q6skJwCn4qHLLTPnMFd7XvkYuiYXQamTF4NImRJ3-d2NSdkShM-avudkJwoEg2CrX4QmvaYxTXW5EBq400Dx7v6_Z7bjEZmFeKKPVLoPnyaWF5zABbuZpm3o3Ce88SIi9BXKl5RkVic4ThXKxGW4vVMcfI', badge: 'Bestseller', sizes: ['Trailing (30cm)'], pots: ['Cream Ceramic', 'Hanging Pot'], stock: 'In Stock' },
+      { id: 'bonsai', name: 'Ficus Bonsai', botanical: 'Ficus microcarpa', price: 2499, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCK9LgFo8e54N_-dAP-8FKWXE2VHg1WsrsVT7HP7joGyuj3iipepwmQhRwinSk47yQCUrDkS6F2cbxs19v806mYPN3519C3vP_uOthx34Qn30-pFVNcrqQlzhcoqJ1fUbifQRdgNOrEI7sJbj-Tg6-i7ngcornmUs4jrQHQWJsTOzrr2os7gIYmG2WOrbQv53vlxlo98klYpiG8irf1q2uyYn4HDpgt0wEydBP2wSoBrB6j8BpsEAl7Ugo6uw', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrCB4u1l4L9qDGm9nCBLo78kMrwQhml3ep6Jqv059B-5bzUlaXsI73aycMCzNsxBLXk_MqaIIbc61zRZIn_zqlzak4mJJYbi4O528JO3fd41NJCpmuR7_uPtRACkRqGscZMm1NzJ6FxkZQyTxKgMxjnkhn8whtS-Fwfjhrai7Xa0vEtTInV9tlPTl_IzIdTsKjGVih19YrVd0cqrrhdzMlD_aIaPpbDgAXayGSyTOw_h0rmi', badge: 'Limited Stock', sizes: ['Aged 5-Yr (35cm)'], pots: ['Glazed Bonsai Tray'], stock: 'Limited Stock' },
+      { id: 'jade', name: 'Jade Plant', botanical: 'Crassula ovata', price: 549, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHaVOLENt6Z74pS6_cjzVx1XH3-KT84WksxgJJ_L_ox48cTrKs2mroPJs4qcoMpRGhW_brwz8oqE4SKgOizCfwkK0NnlNwZPRWgMdn80jJQ-72lvbPQEIZYyUUFK4sn4V4ZjPVN7ayLnI0r8c_w_x-NGXlBYIdmjenR96Z2cOZoTHCYfe7RI0w9YbipcklRKumf4SSydDuMmIF53FX6Gvgme2QPi8kn-hd4NG4vhIb87eBEw', hoverImg: 'https://lh3.googleusercontent.com/aida/ALJJyrCg6ytwI3OqBfzuG0URxuYt9YJwTtIDh0INf7RKnPWw4GyrBokNIWgNSXOEaO3-mz7vCvF5VSmapQ2DK0X0YN_7OeDdjrrwSMVro52NmyqcTojoRpit0wt283KwCOqRZ-IlzAwhB16XGkFAdo3375NUxiES2zTZYTAUNIFCidlDFiBhcO7A7XJBnReJdSS6mg9GTdExrfwbfUGve6XURlSDacEgB5iiaz-y_-rEGUR79MEGZ6MdzuVH', badge: 'New Arrival', sizes: ['Desk Size (18cm)'], pots: ['Terracotta', 'Ivory Ceramic'], stock: 'In Stock' }
+    ];
+
+    let cart = [
+      { id: 'monstera', name: 'Monstera Deliciosa', price: 1299, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQb8J8KlomsebdmWMXbg651vTf2p5ZG_qA9YVBV6-djoW2ZZ6zNU5IwCbQEj2H3D2b1o84rj1SYXay-2mDelvpaNDq-ebFcaGeuONvR9C0IbbXgnvBD2xMlqndmbbkADZ2-2eO_kev3jFauzN6_z27JpIcnlni6WfDZXB7CAPAg70zpFr9c2YhG7xiUNsEr7y_2AnlXYsmeebvZ5UVC6T4Pg5Nqu5R3yowoWhaZBkSWJWqhpxynqo', variant: 'Medium · Ivory Ceramic' },
+      { id: 'snake', name: 'Snake Plant', price: 699, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAizNghrRaV_pGGCXRUxUt6DuceeDccQDuCjyOdrqH34o2GoGnXDnuAmRKAVp3nYf6KAMM3nFSSKb0kCIaHK2TqVxeU0UHGnQLfbywoZm-8mSUMJmBUIPrG-3Bi-AtBJxhn8u4uLCHhBsZCs2who6ggg3zLP4x9uX9PbtKfqSUXpQYn2XftPX9t3XqSNSnf2DHGWz4xDnG92v3ubFFskJq8YpZX8Vgd15ubXKRHz_qtzK71Jhc', variant: 'Small · Terracotta' }
+    ];
+
+    const grid = document.getElementById('showcase-grid');
+    grid.innerHTML = PRODUCTS.map(p => `
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col h-full group">
+        <div class="relative aspect-[4/5] bg-surface-container overflow-hidden">
+          <a href="../botanica-product-detail/BotanicaProductDetail.html" class="block w-full h-full">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-opacity duration-surface-enter group-hover:opacity-0">
+            <img src="${p.hoverImg}" alt="${p.name} in living space" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-surface-enter group-hover:opacity-100">
+          </a>
+          ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm ${p.badge === 'Limited Stock' ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-surface-container-lowest/95 text-primary'} font-label text-label-md">${p.badge}</span>` : ''}
+          <button type="button" onclick="toggleWishlist(this)" aria-label="Add ${p.name} to wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/90 text-on-surface flex items-center justify-center hover:text-tertiary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">favorite</span>
+          </button>
+          <button type="button" onclick="openQuickView('${p.id}')" class="absolute bottom-3 left-3 right-3 py-2 bg-surface-container-lowest/95 text-on-surface rounded font-label text-label-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change hover:bg-primary hover:text-on-primary">
+            Quick View
+          </button>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+          <div>
+            <a href="../botanica-product-detail/BotanicaProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary block">${p.name}</a>
+            <p class="font-body text-body-sm italic text-on-surface-variant">${p.botanical}</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">${p.sizes[0]} · ${p.pots[0]}</p>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-title text-title-md text-primary tabular-nums">₹${p.price.toLocaleString('en-IN')}</span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md ${p.stock === 'Limited Stock' ? 'text-tertiary' : 'text-secondary'}">
+              <span class="w-1.5 h-1.5 rounded-full ${p.stock === 'Limited Stock' ? 'bg-terracotta' : 'bg-secondary'}"></span>
+              ${p.stock}
+            </span>
+          </div>
+          <button type="button" onclick="addToCart('${p.id}')" class="w-full py-2.5 bg-primary text-on-primary rounded font-label text-label-md hover:bg-secondary transition-colors">
+            Add to Bag
+          </button>
+        </div>
+      </article>
+    `).join('');
+
+    function toggleWishlist(btn) {
+      const icon = btn.querySelector('span');
+      const active = icon.style.fontVariationSettings.includes('1');
+      icon.style.fontVariationSettings = active ? "'FILL' 0" : "'FILL' 1";
+      btn.classList.toggle('text-tertiary', !active);
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const modal = document.getElementById('quick-view-modal');
+      document.getElementById('quick-view-content').innerHTML = `
+        <div class="aspect-[4/5] bg-surface-container">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-headline text-headline-md text-on-surface">${p.name}</h3>
+              <button type="button" onclick="document.getElementById('quick-view-modal').close()" aria-label="Close" class="p-1.5 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <p class="font-body text-body-sm italic text-on-surface-variant">${p.botanical}</p>
+            <p class="font-title text-title-lg text-primary tabular-nums mt-3">₹${p.price.toLocaleString('en-IN')}</p>
+            <div class="mt-4">
+              <p class="font-label text-label-md text-on-surface mb-1.5">Available Size</p>
+              <div class="flex flex-wrap gap-2">${p.sizes.map((s,i) => `<span class="px-3 py-1.5 border ${i===0?'border-primary bg-primary-container text-primary':'border-outline-variant'} rounded text-label-md">${s}</span>`).join('')}</div>
+            </div>
+            <div class="mt-4">
+              <p class="font-label text-label-md text-on-surface mb-1.5">Planter Option</p>
+              <div class="flex flex-wrap gap-2">${p.pots.map((pot,i) => `<span class="px-3 py-1.5 border ${i===0?'border-primary bg-primary-container text-primary':'border-outline-variant'} rounded text-label-md">${pot}</span>`).join('')}</div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2 pt-4 border-t border-outline-variant">
+            <button type="button" onclick="addToCart('${p.id}'); document.getElementById('quick-view-modal').close();" class="w-full py-3 bg-primary text-on-primary rounded font-label text-label-lg hover:bg-secondary">Add to Bag</button>
+            <a href="../botanica-product-detail/BotanicaProductDetail.html" class="w-full py-2.5 text-center border border-outline-variant rounded font-label text-label-md text-on-surface hover:border-primary">View Full Plant Details</a>
+          </div>
+        </div>
+      `;
+      modal.showModal();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="pt-4 first:pt-0 flex gap-3 items-center">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-20 object-cover rounded bg-surface-container">
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">${item.name}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">${item.variant}</p>
+            <p class="font-title text-body-md text-primary tabular-nums mt-1">₹${(item.price * item.qty).toLocaleString('en-IN')}</p>
+          </div>
+          <div class="flex items-center gap-1.5 border border-outline-variant rounded px-2 py-1">
+            <button type="button" onclick="updateQty(${idx}, -1)" class="text-on-surface-variant hover:text-primary px-1">−</button>
+            <span class="font-label text-label-md tabular-nums px-1">${item.qty}</span>
+            <button type="button" onclick="updateQty(${idx}, 1)" class="text-on-surface-variant hover:text-primary px-1">+</button>
+          </div>
+        </div>
+      `).join('');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-subtotal').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const existing = cart.find(x => x.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1, img: p.img, variant: `${p.sizes[0]} · ${p.pots[0]}` });
+      renderCart();
+      document.getElementById('cart-drawer').showModal();
+    }
+
+    function updateQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    document.getElementById('open-search-btn').addEventListener('click', () => {
+      document.getElementById('search-panel').hidden = false;
+      document.getElementById('header-search-input').focus();
+    });
+    document.getElementById('close-search-btn').addEventListener('click', () => {
+      document.getElementById('search-panel').hidden = true;
+    });
+    document.getElementById('open-cart-btn').addEventListener('click', () => {
+      renderCart();
+      document.getElementById('cart-drawer').showModal();
+    });
+    document.getElementById('close-cart-btn').addEventListener('click', () => {
+      document.getElementById('cart-drawer').close();
+    });
+    renderCart();
+  </script>
+
+
+</body></html>
